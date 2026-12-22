@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#155c3b">
+<title>Mahad Al-Arabiyyah</title>
+
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f7f4;
+  color: #26352c;
+}
+header {
+  background: #155c3b;
+  color: white;
+  padding: 25px 20px;
+  border-radius: 0 0 22px 22px;
+}
+header h1 { margin: 0; font-size: 25px; }
+header p { margin-bottom: 0; color: #d8eadf; }
+main { padding: 18px; max-width: 700px; margin: auto; }
+.welcome {
+  background: white;
+  padding: 18px;
+  border-radius: 15px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px #0000000d;
+}
+h2 { color: #155c3b; font-size: 19px; }
+.menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.card {
+  background: white;
+  border-radius: 14px;
+  padding: 18px 12px;
+  text-align: center;
+  border: 1px solid #e3ebe5;
+  cursor: pointer;
+}
+.card span { font-size: 28px; display: block; margin-bottom: 8px; }
+.card strong { color: #155c3b; }
+.section {
+  background: white;
+  border-radius: 14px;
+  padding: 18px;
+  margin-top: 18px;
+}
+button {
+  background: #155c3b;
+  color: white;
+  border: 0;
+  padding: 12px 17px;
+  border-radius: 9px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+.arabic {
+  font-size: 27px;
+  text-align: right;
+  direction: rtl;
+  line-height: 1.8;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #718078;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>مَعْهَدُ الْعَرَبِيَّةِ</h1>
+  <h1>MA'HAD AL-ARABIYYAH</h1>
+  <p>Belajar Bahasa Arab dengan Mudah dan Bertahap</p>
+</header>
+
+<main>
+
+<div class="welcome">
+  <h2>أَهْلًا وَسَهْلًا</h2>
+  <p>Selamat datang di aplikasi pembelajaran Mahad Al-Arabiyyah.</p>
+  <p>Belajar, memahami, dan mengamalkan ilmu bahasa Arab.</p>
+</div>
+
+<h2>Menu Pembelajaran</h2>
+
+<div class="menu">
+  <div class="card" onclick="showLesson('nahwu')">
+    <span>📚</span>
+    <strong>Ilmu Nahwu</strong>
+  </div>
+
+  <div class="card" onclick="showLesson('sharaf')">
+    <span>📝</span>
+    <strong>Ilmu Sharaf</strong>
+  </div>
+
+  <div class="card" onclick="showLesson('mufradat')">
+    <span>📖</span>
+    <strong>Mufradat</strong>
+  </div>
+
+  <div class="card" onclick="showLesson('latihan')">
+    <span>✍️</span>
+    <strong>Latihan</strong>
+  </div>
+</div>
+
+<div class="section" id="materi">
+  <h2>Materi Hari Ini</h2>
+  <p>Pilih salah satu menu pembelajaran di atas untuk mulai belajar.</p>
+</div>
+
+<div class="section">
+  <h2>Contoh Pelajaran Bahasa Arab</h2>
+  <p class="arabic">الْعِلْمُ نُورٌ</p>
+  <p><strong>Artinya:</strong> Ilmu adalah cahaya.</p>
+  <button onclick="showLesson('nahwu')">Pelajari Nahwu</button>
+</div>
+
+</main>
+
+<footer>
+  MA'HAD AL-ARABIYYAH<br>
+  منصة تعليم اللغة العربية
+</footer>
+
+<script>
+function showLesson(type) {
+  const materi = document.getElementById("materi");
+
+  const lessons = {
+    nahwu: `
+      <h2>Ilmu Nahwu</h2>
+      <p>Ilmu Nahwu adalah ilmu untuk mengetahui keadaan akhir kata dalam bahasa Arab.</p>
+      <p class="arabic">الْكَلَامُ هُوَ اللَّفْظُ الْمُرَكَّبُ الْمُفِيدُ بِالْوَضْعِ</p>
+      <p>Kalimat adalah lafaz yang tersusun dan memberikan faedah.</p>
+    `,
+    sharaf: `
+      <h2>Ilmu Sharaf</h2>
+      <p>Ilmu Sharaf membahas perubahan bentuk kata dalam bahasa Arab.</p>
+      <p class="arabic">نَصَرَ - يَنْصُرُ - نَصْرًا</p>
+      <p>Telah menolong – sedang menolong – pertolongan.</p>
+    `,
+    mufradat: `
+      <h2>Mufradat (Kosakata)</h2>
+      <p class="arabic">كِتَابٌ</p><p>Buku</p>
+      <p class="arabic">قَلَمٌ</p><p>Pena</p>
+      <p class="arabic">مَسْجِدٌ</p><p>Masjid</p>
+    `,
+    latihan: `
+      <h2>Latihan</h2>
+      <p>Apa arti kata كِتَابٌ ?</p>
+      <button onclick="alert('Benar! كِتَابٌ artinya buku.')">Buku</button>
+      <button onclick="alert('Belum tepat. Coba lagi!')">Pena</button>
+    `
+  };
+
+  materi.innerHTML = lessons[type];
+  materi.scrollIntoView({behavior: "smooth"});
+}
+
+// Pendaftaran service worker untuk PWA
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function() {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(function(error) {
+        console.log("Service Worker gagal:", error);
+      });
+  });
+}
+</script>
+
+</body>
+</html>
